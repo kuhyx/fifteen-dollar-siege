@@ -25,6 +25,7 @@ func setup(shop: LoadoutScreen, frame: ScreenFrame) -> void:
 	_shop = shop
 	_rng.randomize()
 	button = PictoButton.make(UiPictograms.of(&"dice"), "Roll a random loadout", BUTTON)
+	button.tooltip_text = "Random"
 	frame.place(button, Rect2(AT, BUTTON))
 	button.pivot_offset = BUTTON / 2.0
 	button.pressed.connect(roll)

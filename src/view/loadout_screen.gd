@@ -36,6 +36,7 @@ var focused_id: StringName = &""
 func _init() -> void:
 	var frame := ScreenFrame.into(self)
 	back_button = PictoButton.make(UiPictograms.of(&"back"), "Back to the hub", Vector2(100, 100))
+	back_button.tooltip_text = "Back"
 	frame.place(back_button, Rect2(144, 22, 100, 100))
 	back_button.pressed.connect(func() -> void: back_pressed.emit())
 	KeyHint.attach(back_button, MenuKeys.BACK)
@@ -54,6 +55,7 @@ func _init() -> void:
 	frame.place(preview, Rect2(1010, 331, 870, 704))
 	var go := UiPictograms.of(&"go")
 	go_button = PictoButton.make(go, "Start the siege", Vector2(280, 110), GO_FILL)
+	go_button.tooltip_text = "Start"
 	frame.place(go_button, Rect2(1600, 925, 280, 110))
 	go_button.pressed.connect(func() -> void: start_pressed.emit(loadout.duplicate()))
 	KeyHint.attach(go_button, MenuKeys.PICKS[0])

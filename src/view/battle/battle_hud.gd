@@ -48,22 +48,26 @@ func setup(with_orders: bool, loadout := Loadout.new()) -> void:
 	_row(_left, Control.PRESET_BOTTOM_LEFT, Control.GROW_DIRECTION_END)
 	_row(_right, Control.PRESET_BOTTOM_RIGHT, Control.GROW_DIRECTION_BEGIN)
 	pause_button = _add(_left, HudGlyphs.texture(HudGlyphs.PAUSE), "Pause", SiegeActions.PAUSE)
+	pause_button.tooltip_text = "Pause"
 	pause_button.pressed.connect(func() -> void: pause_pressed.emit())
 	for i in SiegeActions.SPEEDS.size():
 		var value := SiegeActions.SPEED_VALUES[i]
 		var spoken := "Speed times %d" % int(value)
 		var picture := HudGlyphs.texture(HudGlyphs.SPEEDS[i])
 		var button := _add(_left, picture, spoken, SiegeActions.SPEEDS[i])
+		button.tooltip_text = "Speed"
 		button.pressed.connect(func() -> void: speed_picked.emit(value))
 		speed_buttons.append(button)
 	var auto_spoken := "Camera follows the action"
 	auto_button = _add(
 		_left, HudGlyphs.texture(HudGlyphs.AUTO), auto_spoken, SiegeActions.CAMERA_AUTO
 	)
+	auto_button.tooltip_text = "Follow"
 	auto_button.pressed.connect(func() -> void: auto_pressed.emit())
 	if with_orders:
 		_add_orders()
 	skip_button = HudButton.create(HudGlyphs.texture(HudGlyphs.SKIP), "Skip", SiegeActions.SKIP)
+	skip_button.tooltip_text = "Skip"
 	skip_button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
 	skip_button.offset_left = -HudButton.SIZE / 2.0
 	skip_button.offset_right = HudButton.SIZE / 2.0
@@ -106,12 +110,15 @@ func show_state(shot: SiegeSnapshot, state: Dictionary, delta: float) -> void:
 func _add_orders() -> void:
 	var flag := Glyphs.texture(&"rally")
 	rally_button = _add(_right, flag, "Rally: click the map to plant the flag", SiegeActions.RALLY)
+	rally_button.tooltip_text = "Rally"
 	rally_button.pressed.connect(func() -> void: rally_pressed.emit())
 	var charge := Glyphs.texture(&"charge")
 	charge_button = _add(_right, charge, "Charge the village", SiegeActions.CHARGE)
+	charge_button.tooltip_text = "Charge"
 	charge_button.pressed.connect(func() -> void: order_pressed.emit(SiegeSim.Command.CHARGE))
 	var back := Glyphs.texture(&"retreat")
 	retreat_button = _add(_right, back, "Retreat to the start", SiegeActions.RETREAT)
+	retreat_button.tooltip_text = "Retreat"
 	retreat_button.pressed.connect(func() -> void: order_pressed.emit(SiegeSim.Command.RETREAT))
 
 

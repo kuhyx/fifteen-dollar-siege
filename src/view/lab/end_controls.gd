@@ -31,13 +31,17 @@ func _init(with_dice := false) -> void:
 	custom_minimum_size = Vector2(wide(4 if with_dice else 3), BUTTON.y)
 	size = custom_minimum_size
 	again = _button(0, &"retry", "The same loadout again", AGAIN_FILL)
+	again.tooltip_text = "Retry"
 	edit = _button(1, &"edit", "Change the loadout", Palette.PANEL)
+	edit.tooltip_text = "Edit"
 	hub = _button(2, &"hub", "Back to the hub", Palette.PANEL)
+	hub.tooltip_text = "Hub"
 	again.pressed.connect(func() -> void: again_pressed.emit())
 	edit.pressed.connect(func() -> void: edit_pressed.emit())
 	hub.pressed.connect(func() -> void: hub_pressed.emit())
 	if with_dice:
 		dice = _button(3, &"dice", "A random new fifteen dollars", Palette.PANEL)
+		dice.tooltip_text = "Random"
 		dice.pressed.connect(func() -> void: dice_pressed.emit())
 
 

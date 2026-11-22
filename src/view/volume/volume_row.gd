@@ -59,6 +59,7 @@ static func _button(glyph: StringName, spoken: String, action: StringName) -> Gl
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	button.custom_minimum_size = Vector2.ONE * BUTTON_PX
 	button.accessibility_name = spoken
+	button.tooltip_text = spoken
 	button.add_theme_color_override("icon_normal_color", Palette.INK)
 	button.add_theme_color_override("icon_hover_color", Palette.NO_TINT)
 	button.add_theme_color_override("icon_pressed_color", Palette.NO_TINT)

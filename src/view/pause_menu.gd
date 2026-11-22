@@ -55,8 +55,10 @@ func _init() -> void:
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	column.add_child(row)
 	var resume := add_entry("resume", &"resume", "Resume", close)
-	add_entry("hub", &"home", "Back to the hub", _on_hub)
-	add_entry("quit", &"quit", "Quit the game", func() -> void: quit_pressed.emit())
+	resume.tooltip_text = "Resume"
+	add_entry("hub", &"home", "Back to the hub", _on_hub).tooltip_text = "Hub"
+	var quit := add_entry("quit", &"quit", "Quit the game", func() -> void: quit_pressed.emit())
+	quit.tooltip_text = "Quit"
 	close_hint = KeyHint.attach(resume, CLOSE_ACTION, BADGE_PX, false)
 	for channel: StringName in [VolumeRow.MUSIC, VolumeRow.EFFECTS]:
 		volume[channel] = VolumeRow.make(channel)

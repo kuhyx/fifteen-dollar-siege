@@ -38,6 +38,7 @@ func _init() -> void:
 	for i in modes.size():
 		var mode := modes[i]
 		var button := PictoButton.make(UiPictograms.of(mode), SPOKEN[mode], BUTTON)
+		button.tooltip_text = String(mode).capitalize()
 		var x := (ScreenFrame.SIZE.x - row) / 2.0 + i * (BUTTON.x + BUTTON_GAP)
 		frame.place(button, Rect2(Vector2(x, BUTTONS_TOP), BUTTON))
 		button.pressed.connect(func() -> void: mode_picked.emit(mode))

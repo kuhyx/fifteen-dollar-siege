@@ -209,6 +209,7 @@ func _build_overlay() -> void:
 	add_child(overlay)
 	# Touch has no Esc key: the menu is always one tap away.
 	menu_button = GlyphButton.make(&"menu", "Menu", 96.0)
+	menu_button.tooltip_text = "Menu"
 	menu_button.position = Vector2(20, 20)
 	menu_button.focus_mode = Control.FOCUS_NONE
 	overlay.add_child(menu_button)
