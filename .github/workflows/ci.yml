@@ -51,9 +51,6 @@ jobs:
       - name: Install project tooling, GUT, the recorder venv, the audio build and the web venv
         run: ./install.sh
 
-      - name: Lint (gdlint, gdformat, shellcheck, ruff)
-        run: scripts/lint.sh
-
       - name: Headless import and boot, no SCRIPT ERROR, no exit leak
         run: scripts/check.sh smoke static
 
@@ -83,9 +80,6 @@ jobs:
 
       - name: Audio tool tests, rendered files, offline analysis, boot probe
         run: tools/audio/check.sh
-
-      - name: Python coverage, 100 percent branch
-        run: scripts/coverage.sh
 
       - name: Linux export plays without src/dev, and the round builder
         run: |

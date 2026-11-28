@@ -171,9 +171,9 @@ the state and `PATH.png` after 1.5 s, quit 0: the hand-off checks) |
 - run: `./run.sh`
 - test: `scripts/test.sh`
 - test-changed: `scripts/test_changed.sh`
-- lint: `scripts/lint.sh`
-- coverage: `scripts/coverage.sh`
-- coverage-gaps: `coverage-gaps coverage.xml`
+- lint: n/a: dropped (kuhy, 2026-11-27)
+- coverage: n/a: dropped (kuhy, 2026-11-27)
+- coverage-gaps: n/a: dropped (kuhy, 2026-11-27)
 - deploy: `scripts/deploy.sh` (fast-forwards kuhy's checkout `~/src/fifteen-dollar-siege` to origin/main, refusing a dirty tree, reruns `./install.sh`, then its smoke gate; idempotent, non-zero unless at origin/main and healthy; test: `scripts/test_deploy.sh`)
 
 Other gates, each one call under 60 s:

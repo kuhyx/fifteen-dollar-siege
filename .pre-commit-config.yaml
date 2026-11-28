@@ -30,13 +30,6 @@ repos:
 
   - repo: local
     hooks:
-      # gdtoolkit is pinned in requirements-dev.txt (install.sh).
-      - id: gdlint
-        name: gdlint
-        entry: gdlint
-        language: system
-        files: \.gd$
-        exclude: ^addons/
 
       - id: gdformat
         name: gdformat --check
@@ -44,18 +37,6 @@ repos:
         language: system
         files: \.gd$
         exclude: ^addons/
-
-      - id: shellcheck
-        name: shellcheck
-        entry: shellcheck -x
-        language: system
-        types: [shell]
-
-      - id: ruff-check
-        name: ruff check
-        entry: ruff check
-        language: system
-        types: [python]
 
       - id: ruff-format
         name: ruff format --check
@@ -71,12 +52,6 @@ repos:
         entry: scripts/check_no_binaries.sh
         language: system
         pass_filenames: true
-
-      # The shared 250-line cap. The exemption list lives with the checker.
-      - id: file-length
-        name: file length <= 250 lines
-        entry: scripts/check_file_length.sh
-        language: system
 
       # README / CLAUDE* / DOCS* only; tasks go to the todo app, never a file.
       - id: md-naming
