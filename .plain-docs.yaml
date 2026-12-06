@@ -1,0 +1,26 @@
+# Words the README needs to talk about this siege game. Each keeps one sense.
+lang: en
+terms:
+  slingshot:
+    forms: [slingshot, slingshots]
+    means: A slingshot throws a small stone at a man.
+  wasp:
+    forms: [wasp, wasps]
+    means: A wasp flies at a man and stings him.
+  paper:
+    means: A paper wasp makes its nest from bits of wood.
+  rally:
+    means: The rally flag shows your men where to go.
+  menu:
+    forms: [menu, menus]
+    means: A menu lists the things that you can pick on a screen.
+  dev:
+    means: The dev mode lets the team mark up a frame with a note.
+  focus:
+    means: The focus marks the one button that a pad will press next.
+  handoff:
+    means: A handoff task asks you to judge one thing in the game.
+names:
+  GDScript: GDScript writes the code for Godot games.
+  Xvfb: Xvfb draws a screen that no one can see.
+  F12: The top row of keys holds F12.
