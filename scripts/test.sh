@@ -38,7 +38,8 @@ total_of() {
 
 main() {
     need godot
-    need_gut
+    ensure_gut
+    ensure_audio
     cd "$REPO_ROOT"
     refresh_class_cache
     mkdir -p "$SCRATCH"

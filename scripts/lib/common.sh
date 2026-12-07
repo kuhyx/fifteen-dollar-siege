@@ -54,6 +54,30 @@ need_gut() {
     }
 }
 
+# Clones GUT if missing. Used by CI gates that run on fresh checkouts.
+ensure_gut() {
+    local gut_dir="$REPO_ROOT/addons/gut" tmp
+    if [[ -f "$gut_dir/plugin.cfg" ]]; then
+        return 0
+    fi
+    tmp="$(mktemp -d)"
+    git -c advice.detachedHead=false clone -q --depth 1 --branch v9.7.1 \
+        https://github.com/bitwes/Gut "$tmp/gut" >&2
+    rm -rf "$gut_dir"
+    mkdir -p "$REPO_ROOT/addons"
+    mv "$tmp/gut/addons/gut" "$gut_dir"
+    rm -rf "$tmp"
+}
+
+# Builds audio assets if missing or stale. Used by CI gates that run on fresh checkouts.
+ensure_audio() {
+    local out_dir="$REPO_ROOT/assets/audio"
+    if [[ -f "$out_dir/music/ambient.ogg" && -f "$out_dir/sfx/bell.ogg" ]]; then
+        return 0
+    fi
+    cap "$REPO_ROOT/tools/audio/build.sh"
+}
+
 # The todo board puts a `godot` shim on PATH that queues every launch on one
 # machine-wide build lock. A gate that runs godots side by side, each under a
 # `timeout`, would then queue its own runs behind each other and let the wait
