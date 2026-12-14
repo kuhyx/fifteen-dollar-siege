@@ -169,7 +169,8 @@ the state and `PATH.png` after 1.5 s, quit 0: the hand-off checks) |
 ## Commands
 
 - run: `./run.sh`
-- test: `scripts/test.sh`
+- test: `scripts/test.sh` (on a fresh checkout it fetches GUT, mounts the dev tools and builds the audio first)
+- gate-steps: `scripts/gate_steps.sh` (the same tests as one command per line, each under 60 s: `scripts/test.sh --setup`, then `scripts/test.sh --shard I/4`; the no-limit runner runs them as separate steps, T2676)
 - test-changed: `scripts/test_changed.sh`
 - lint: n/a: dropped (kuhy, 2026-11-27)
 - coverage: n/a: dropped (kuhy, 2026-11-27)

@@ -69,10 +69,20 @@ ensure_gut() {
     rm -rf "$tmp"
 }
 
-# Builds audio assets if missing or stale. Used by CI gates that run on fresh checkouts.
+# Mounts the shared dev tools and error reporter (addons/dev_tools, addons/app_errors)
+# when missing: they are gitignored links made by install.sh, so a fresh checkout
+# has none and tests/test_dev_mode.gd fails. Cached after the first fetch.
+ensure_dev_tools() {
+    if [[ -f "$REPO_ROOT/addons/dev_tools/dev_tools.gd" && -f "$REPO_ROOT/addons/app_errors/error_reporter.gd" ]]; then
+        return 0
+    fi
+    "$REPO_ROOT/scripts/mount_dev_tools.sh" >&2
+}
+
+# Builds audio assets if missing (the build writes .wav files and MANIFEST.json). Used by CI gates that run on fresh checkouts.
 ensure_audio() {
     local out_dir="$REPO_ROOT/assets/audio"
-    if [[ -f "$out_dir/music/ambient.ogg" && -f "$out_dir/sfx/bell.ogg" ]]; then
+    if [[ -f "$out_dir/MANIFEST.json" && -f "$out_dir/music/hub_loop.wav" && -f "$out_dir/sfx/bell.wav" ]]; then
         return 0
     fi
     cap "$REPO_ROOT/tools/audio/build.sh"
