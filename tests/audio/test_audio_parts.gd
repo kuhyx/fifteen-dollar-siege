@@ -133,3 +133,10 @@ func test_on_snapshot_without_a_director_is_a_no_op() -> void:
 	assert_null(AudioDirector.live())
 	AudioDirector.on_snapshot(SiegeSnapshot.new(), Rect2())
 	pass_test("no director, no error")
+
+
+func test_sfx_voices_stream_so_web_audio_never_gets_a_sample() -> void:
+	var pool := SfxPool.new()
+	add_child_autofree(pool)
+	for voice: AudioStreamPlayer2D in pool.get_children():
+		assert_eq(voice.playback_type, AudioServer.PLAYBACK_TYPE_STREAM)

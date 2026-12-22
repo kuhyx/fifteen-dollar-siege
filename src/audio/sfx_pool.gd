@@ -28,6 +28,9 @@ func _init() -> void:
 	for index in VOICES:
 		var voice := AudioStreamPlayer2D.new()
 		voice.bus = AudioBuses.SFX
+		# On the web a sample voice can hand Web Audio a volume that is not a
+		# number; the exception stops the main loop. The music streams too.
+		voice.playback_type = AudioServer.PLAYBACK_TYPE_STREAM
 		voice.max_distance = FAR
 		voice.attenuation = 1.0
 		voice.panning_strength = PAN_STRENGTH
