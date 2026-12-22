@@ -81,3 +81,11 @@ func test_dev_tools_can_add_an_entry() -> void:
 	assert_true(pressed[0])
 	var textured := menu.add_texture_entry("shot", Glyphs.texture(&"play"), "Shot", menu.close)
 	assert_eq(textured.icon, Glyphs.texture(&"play"))
+
+
+func test_a_build_that_cannot_quit_has_no_quit_button() -> void:
+	PauseMenu.offers_quit = false
+	var site := PauseMenu.new()
+	add_child_autofree(site)
+	PauseMenu.offers_quit = true
+	assert_eq(site.buttons.keys(), ["resume", "hub"])

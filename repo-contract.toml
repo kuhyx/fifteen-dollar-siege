@@ -1,0 +1,8 @@
+[site_app]
+name = "fifteen-dollar-siege"
+title = "Fifteen Dollar Siege"
+summary = "100 men with clubs, a village of 2,000 and 15 dollars of buffs. A text-free siege sandbox."
+kind = "game"
+build = "scripts/build_site_app.sh"
+dist = "build/site"
+limits = "No session recorder or developer tools. About 42 MB on the first visit."

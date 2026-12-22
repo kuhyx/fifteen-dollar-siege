@@ -19,6 +19,8 @@ const SPOKEN := {
 const BUTTON := Vector2(360, 360)
 const BUTTON_GAP := 90.0
 const BUTTONS_TOP := 100.0
+## 44 CSS px on a phone held either way (390 px tall for 1080 units).
+const CREDIT_PX := 130
 ## A button under the pointer (or in focus) swells to this, springily.
 const HOVER_SCALE := 1.07
 const SWELL_S := 0.22
@@ -81,6 +83,7 @@ func _ready() -> void:
 		credit.name = "KuhyCredit"
 		credit.light = false
 		credit.align_start = true
+		credit.logo_size = CREDIT_PX
 		add_child(credit)
 		_place_credit()
 		get_viewport().size_changed.connect(_place_credit)

@@ -21,6 +21,8 @@ const AUTODRIVE := "res://src/autodrive/autodrive.gd"
 ## by scripts/mount_dev_tools.sh in every build; absent, the game plays on.
 const APP_ERRORS := "res://addons/app_errors/error_reporter.gd"
 const LAST_LOADOUT := "last_loadout.json"
+## 44 CSS px on a phone held either way (390 px tall for 1080 units).
+const MENU_PX := 130.0
 const OVERLAY_LAYER := 40
 
 var options := LaunchOptions.new()
@@ -208,7 +210,7 @@ func _build_overlay() -> void:
 	overlay.layer = OVERLAY_LAYER
 	add_child(overlay)
 	# Touch has no Esc key: the menu is always one tap away.
-	menu_button = GlyphButton.make(&"menu", "Menu", 96.0)
+	menu_button = GlyphButton.make(&"menu", "Menu", MENU_PX)
 	menu_button.tooltip_text = "Menu"
 	menu_button.position = Vector2(20, 20)
 	menu_button.focus_mode = Control.FOCUS_NONE
