@@ -89,3 +89,14 @@ func test_a_build_that_cannot_quit_has_no_quit_button() -> void:
 	add_child_autofree(site)
 	PauseMenu.offers_quit = true
 	assert_eq(site.buttons.keys(), ["resume", "hub"])
+
+
+func test_a_phone_build_grows_small_buttons_to_a_finger() -> void:
+	GlyphButton.min_px = 130.0
+	var hud := HudButton.create(Glyphs.texture(&"play"), "Play", &"ui_accept")
+	add_child_autofree(hud)
+	var dice := ShopDice.size()
+	GlyphButton.min_px = 0.0
+	assert_eq(hud.custom_minimum_size, Vector2(130, 130))
+	assert_eq(dice, Vector2(130, 130))
+	assert_eq(ShopDice.size(), ShopDice.BUTTON)

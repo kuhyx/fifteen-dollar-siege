@@ -11,7 +11,7 @@ signal edit_pressed
 signal hub_pressed
 signal dice_pressed
 
-const BUTTON := Vector2(170, 120)
+const BUTTON := Vector2(170, 122)
 const GAP := 30.0
 const AGAIN_FILL := Palette.GO
 

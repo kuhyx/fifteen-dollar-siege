@@ -6,6 +6,10 @@ extends Button
 
 const RADIUS := 18
 
+## The smallest side of a touch target, in canvas units. The site build plays on
+## phones: 44 CSS px when 1080 units are 390 px. Other builds keep their sizes.
+static var min_px := 130.0 if OS.has_feature("site_app") else 0.0
+
 
 static func make(glyph: StringName, spoken: String, px := 160.0) -> GlyphButton:
 	var button := GlyphButton.new()

@@ -236,7 +236,7 @@ func _take(next: SiegeSnapshot, dt_sim: float) -> void:
 
 
 func _fit() -> void:
-	camera.fit_screen(size, BattleHud.TOP_CLEAR, BattleHud.BOTTOM_CLEAR)
+	camera.fit_screen(size, BattleHud.TOP_CLEAR, BattleHud.BOTTOM_CLEAR + HudButton.grown())
 
 
 func _on_payoff_done() -> void:

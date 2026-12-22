@@ -57,7 +57,7 @@ static func _button(glyph: StringName, spoken: String, action: StringName) -> Gl
 	button.icon = VolumeGlyphs.texture(glyph)
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.custom_minimum_size = Vector2.ONE * BUTTON_PX
+	button.custom_minimum_size = Vector2.ONE * maxf(BUTTON_PX, GlyphButton.min_px)
 	button.accessibility_name = spoken
 	button.tooltip_text = spoken
 	button.add_theme_color_override("icon_normal_color", Palette.INK)

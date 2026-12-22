@@ -20,6 +20,11 @@ var lit := false:
 var hint: KeyHint
 
 
+## How far the site build's finger-sized buttons stick out past the desktop ones.
+static func grown() -> float:
+	return maxf(0.0, GlyphButton.min_px - SIZE)
+
+
 static func create(
 	picture: Texture2D, spoken: String, p_action: StringName, px := SIZE
 ) -> HudButton:
@@ -29,7 +34,7 @@ static func create(
 	button.icon = picture
 	button.expand_icon = true
 	button.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	button.custom_minimum_size = Vector2.ONE * px
+	button.custom_minimum_size = Vector2.ONE * maxf(px, GlyphButton.min_px)
 	button.accessibility_name = spoken
 	button.focus_mode = Control.FOCUS_NONE
 	button.add_theme_color_override("icon_hover_color", Palette.NO_TINT)

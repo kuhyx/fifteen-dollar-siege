@@ -21,13 +21,18 @@ var _rng := RandomNumberGenerator.new()
 var _age := 0.0
 
 
+## The dice and the back button share this size.
+static func size() -> Vector2:
+	return BUTTON.max(Vector2.ONE * GlyphButton.min_px)
+
+
 func setup(shop: LoadoutScreen, frame: ScreenFrame) -> void:
 	_shop = shop
 	_rng.randomize()
-	button = PictoButton.make(UiPictograms.of(&"dice"), "Roll a random loadout", BUTTON)
+	button = PictoButton.make(UiPictograms.of(&"dice"), "Roll a random loadout", size())
 	button.tooltip_text = "Random"
-	frame.place(button, Rect2(AT, BUTTON))
-	button.pivot_offset = BUTTON / 2.0
+	frame.place(button, Rect2(AT, size()))
+	button.pivot_offset = size() / 2.0
 	button.pressed.connect(roll)
 	KeyHint.attach(button, MenuKeys.PICKS[1])
 

@@ -18,6 +18,9 @@ const BADGE_PX := 60.0
 const PADDING := 44
 const CLOSE_ACTION := &"ui_cancel"
 
+## A browser tab cannot be quit by the game: the site build drops the button.
+static var offers_quit := not OS.has_feature("site_app")
+
 ## Button name -> button: "resume", "hub", "quit", plus dev entries.
 var buttons: Dictionary = {}
 var row: HBoxContainer
@@ -27,8 +30,6 @@ var card: PanelContainer
 var volume: Dictionary = {}
 ## The key picture in the corner of the resume button.
 var close_hint: KeyHint
-## A browser tab cannot be quit by the game: the site build drops the button.
-static var offers_quit := not OS.has_feature("site_app")
 
 var _shade: ColorRect
 
