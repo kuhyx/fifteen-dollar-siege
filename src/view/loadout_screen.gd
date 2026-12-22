@@ -37,7 +37,7 @@ func _init() -> void:
 	var frame := ScreenFrame.into(self)
 	back_button = PictoButton.make(UiPictograms.of(&"back"), "Back to the hub", ShopDice.size())
 	back_button.tooltip_text = "Back"
-	var back_x := 170.0 if GlyphButton.min_px > 0.0 else 144.0
+	var back_x := 160.0 if GlyphButton.min_px > 0.0 else 144.0
 	frame.place(back_button, Rect2(Vector2(back_x, 22), ShopDice.size()))
 	back_button.pressed.connect(func() -> void: back_pressed.emit())
 	KeyHint.attach(back_button, MenuKeys.BACK)
