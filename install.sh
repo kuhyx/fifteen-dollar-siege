@@ -17,7 +17,7 @@
 #   - ~/data/fifteen-dollar-siege_binaries with assets/ builds/ feedback/, and
 #     the gitignored links assets, builds and feedback -> .../<name>
 #   - git hooks (skip with SKIP_HOOKS=1; never in CI)
-# CI=1 (GitHub Actions) installs only what the CI gates use: the CORE_TOOLS (Xvfb
+# CI=1 installs only what the CI gates use: the CORE_TOOLS (Xvfb
 # for scripts/test_buffs.sh, ffmpeg for the audio gates, jq for the hand-off tests,
 # curl + unzip for the export templates), shellcheck at the version the repo lints
 # clean with, the export templates and the web venv (the web smoke gate runs there too).

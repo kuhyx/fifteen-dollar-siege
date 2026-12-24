@@ -38,7 +38,7 @@
 #   scripts/check.sh lint test           only these gates
 #   scripts/check.sh --list              the groups and their gates
 #   scripts/check.sh --all               every group in turn: about 2 minutes, for
-#                                        people and CI, never for a 60 s cap
+#                                        people, never for a 60 s cap
 # ============================================================================
 
 set -euo pipefail

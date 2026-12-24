@@ -171,6 +171,7 @@ the state and `PATH.png` after 1.5 s, quit 0: the hand-off checks) |
 
 - run: `./run.sh`
 - test: `scripts/test.sh` (on a fresh checkout it fetches GUT, mounts the dev tools and builds the audio first)
+- nightly: `scripts/nightly.sh`
 - gate-steps: `scripts/gate_steps.sh` (the same tests as one command per line, each under 60 s: `scripts/test.sh --setup`, then `scripts/test.sh --shard I/4`; the no-limit runner runs them as separate steps, T2676)
 - test-changed: `scripts/test_changed.sh`
 - lint: n/a: dropped (kuhy, 2026-11-27)
@@ -234,6 +235,7 @@ Other gates, each one call under 60 s:
 | `scripts/check.sh --group handoff` | handoff | ~10 s |
 
 `scripts/check.sh <gate> ...` runs single gates, `--list` names groups and
-gates, and `--all` runs every group in turn (about 2 minutes: for people and
-CI, never in one agent call). A new gate goes into exactly one group
-(`scripts/lib/check_groups.sh` refuses anything else). CI runs every group.
+gates, and `--all` runs every group in turn (about 2 minutes: for people,
+never in one agent call). A new gate goes into exactly one group
+(`scripts/lib/check_groups.sh` refuses anything else). The night run has its own
+gate list in `scripts/nightly.sh`.
