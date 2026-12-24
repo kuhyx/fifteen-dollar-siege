@@ -12,6 +12,7 @@ It also tells you things through the way things move, and through sound.
 The team wrote the game in GDScript for Godot 4.7.2.
 It has a Linux desktop build.
 It also has a web build, and that build runs on one thread.
+It also has an Android build for your phone.
 
 ## These steps install and run the game
 
@@ -79,6 +80,9 @@ Each screen takes these keys:
 A pad drives the game through the focus and its face buttons.
 On a touch screen, you press the same buttons with your hand.
 There, the menu button takes the place of the `Esc` key.
+On a phone, the back button brings up the menu in a siege.
+On the other screens, it takes you back to the start screen.
+On the start screen, it quits the game.
 
 The `run.sh` script makes a film of your play.
 The `game_recording` tool from `kuhyx/utils` makes that film.

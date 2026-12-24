@@ -60,6 +60,18 @@ func test_the_menu_screens_show_only_known_keys() -> void:
 	_assert_known(shop, "the shop")
 
 
+func test_the_buttons_of_a_phone_bring_no_key_hints() -> void:
+	InputDevice.device = InputDevice.Device.TOUCH
+	var key := InputEventKey.new()
+	key.pressed = true
+	for button in InputDevice.PHONE_BUTTONS:
+		key.keycode = button
+		assert_false(InputDevice.note(key), "%s is no keyboard" % OS.get_keycode_string(button))
+	key.keycode = KEY_1
+	assert_true(InputDevice.note(key), "a keyboard at the phone still brings the hints")
+	assert_eq(InputDevice.device, InputDevice.Device.KEYS)
+
+
 func test_the_battle_and_the_menus_draw_with_one_component() -> void:
 	var hud := BattleHud.new()
 	hud.setup(false)

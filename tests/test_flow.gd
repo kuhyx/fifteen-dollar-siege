@@ -158,6 +158,24 @@ func test_lab_runs_the_batch_and_shows_the_win_rate() -> void:
 	assert_eq(main.screen_name, &"hub")
 
 
+## The hub's own back leaves the game, which would end the test run too.
+func test_the_phone_back_button_goes_one_step_back() -> void:
+	main.open_loadout(&"watch")
+	main.go_back()
+	assert_eq(main.screen_name, &"hub", "the shop leads back to the hub")
+	main.mode = &"command"
+	main.start_siege(Loadout.new())
+	assert_eq(main.screen_name, &"battle")
+	main.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	main.notification(NOTIFICATION_WM_GO_BACK_REQUEST)
+	assert_true(
+		main.pause_menu.is_open(), "Android reports one press twice: the siege is held once"
+	)
+	main.go_back()
+	assert_false(main.pause_menu.is_open())
+	assert_eq(main.screen_name, &"battle", "a second press goes on with it")
+
+
 func test_the_pause_menu_pauses_and_leads_back_to_the_hub() -> void:
 	main.mode = &"watch"
 	main.start_siege(Loadout.new())

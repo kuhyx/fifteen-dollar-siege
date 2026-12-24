@@ -22,6 +22,8 @@ const AUTODRIVE := "res://src/autodrive/autodrive.gd"
 const APP_ERRORS := "res://addons/app_errors/error_reporter.gd"
 const LAST_LOADOUT := "last_loadout.json"
 const OVERLAY_LAYER := 40
+## Android reports one press of its back button twice, a few ms apart.
+const BACK_ONCE_MS := 400
 
 var options := LaunchOptions.new()
 var mode: StringName = &""
@@ -35,6 +37,7 @@ var menu_button: GlyphButton
 var last_outcome := SiegeSim.Outcome.RUNNING
 
 var _holder: Control
+var _back_at := -BACK_ONCE_MS
 ## Buffs the last won siege put on the hub's shelf for the first time.
 var _fresh: Array[StringName] = []
 
@@ -243,6 +246,24 @@ func _remember_loadout() -> void:
 	SaveStore.write_json(LAST_LOADOUT, all)
 
 
+## The phone's back button: close the menu, hold a running siege with the menu,
+## leave the shop, the lab or a result for the hub, and leave the game there.
+func go_back() -> void:
+	if pause_menu.is_open():
+		pause_menu.close()
+	elif screen_name == &"battle":
+		pause_menu.open()
+	elif screen_name == &"hub":
+		quit_game("back")
+	else:
+		open_hub()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		quitting.emit("window_close")
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		var now := Time.get_ticks_msec()
+		if now - _back_at > BACK_ONCE_MS:
+			go_back()
+		_back_at = now

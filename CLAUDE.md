@@ -1,6 +1,6 @@
 # fifteen-dollar-siege
 
-A text-free siege sandbox for desktop and web. Source: a meme kuhy attached to
+A text-free siege sandbox for desktop, web and Android. Source: a meme kuhy attached to
 todo task df2a2bf2. You lead 100 random men with clubs and slingshots against
 a 1100 AD village of 2,000, and you get 15 dollars to buy buffs from a list of
 25. Three modes run on ONE sim core: **Watch** (buy, then the siege plays
@@ -24,8 +24,9 @@ fails on a change nobody re-balanced). Sound: `DOCS-audio.md`.
 
 - **Godot 4.7.2, GDScript, Compatibility renderer** (the web build needs it).
   Base 1920x1080, stretch `canvas_items`, aspect `expand`. Linux desktop plus
-  a single-threaded Web export. Mouse first; touch works through the same
-  buttons (the menu button stands in for Esc).
+  a single-threaded Web export and an Android preset (landscape, arm64). Mouse
+  first; touch works through the same buttons (the menu button stands in for
+  Esc, the phone's back button is `Main.go_back`: Android sends it twice).
 - **Zero visible text (textgate).** Pictograms, coins, bars, seven-segment
   numbers (`SevenSegment`), motion and sound only. Every icon-only control
   sets `accessibility_name`. A buff's `source_text` is repo data and the

@@ -26,6 +26,8 @@
 | Volume | the pause menu, two rows under the buttons | music and effects: a quieter speaker, a bar of 10 steps, a louder speaker (keys 4 5 and 6 7; touch shows none); the bar, the bus and `audio.json` follow every press; a restart brings the levels back |
 | Sound | any screen | the hub loop from boot (the browser: from the first touch); a cue for every menu action and every battle event, placed left to right on the map; a battle bed that follows alarm and morale; a stinger for the win and for the flames |
 | Web build | the Web preset (`scripts/export.sh web`), `index.html?probe` for the gate | the same game in a browser, single-threaded; touch works through the same buttons; `scripts/test_web.sh` plays it |
+| Phone build | the Android preset | You play the game by touch and see no key hints. |
+| Phone back button | the phone's back button | It takes you one step back, or shows the menu in a siege. |
 | Build rounds | `scripts/build_round.sh <NN> "<note>"` | `builds/vNN/` with the Web export at the top, `linux/` and a `NOTES` line; an existing round is refused |
 | Loadout | hub -> a mode button | 25 pictogram cards on five price shelves (5 dollars down to 1), each with its price as coin slots; a tray of 15 budget coins; the army size as a number and one figure per ten men; a green go button; no words |
 | Buy / sell | click a card (touch: tap to look, tap again to buy) | coins fly from the tray into the card's slots, the card gets a green frame and a check; a second click sends the coins back; cards the dollars left do not reach are dimmed; the army number follows `fifty_men` / `double_men` |

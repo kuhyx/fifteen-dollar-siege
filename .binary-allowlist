@@ -1,2 +1,7 @@
 # hand-written SVG text: the loading picture of the browser version
 web/site/loading.svg
+# hand-written SVG text: the icon of the Android app
+icon/icon.svg
+icon/icon_background.svg
+icon/icon_foreground.svg
+icon/icon_monochrome.svg
