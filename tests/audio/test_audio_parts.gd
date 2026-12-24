@@ -2,6 +2,8 @@ extends GutTest
 ## The audio pieces on their own: the battle mix, the rate limiter, the voice
 ## pool, the saved settings, and a director with no files and no Main.
 
+const SilentBank := preload("res://tests/audio/silent_bank.gd")
+
 
 func _mix(alarm: float, army: float, village: float, rock: bool = false) -> PackedFloat32Array:
 	return BattleMix.targets(alarm, army, village, rock)
@@ -58,6 +60,7 @@ func test_the_rate_limiter_spaces_one_cue_and_leaves_the_others_alone() -> void:
 func test_a_full_pool_drops_the_small_sound_and_makes_room_for_the_big_one() -> void:
 	var bank := AudioBank.new()
 	bank.load_all()
+	SilentBank.fill_bank(bank)
 	var pool := SfxPool.new()
 	add_child_autofree(pool)
 	var long := bank.stream("sfx/bell")
