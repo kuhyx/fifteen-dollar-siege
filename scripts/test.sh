@@ -14,6 +14,7 @@
 #   - user:// itself points at a throwaway folder (XDG_DATA_HOME) for the run
 #   - .gutconfig.json runs tests/pre_run.gd, which moves the save root again
 #   - the dev tools log into a folder this script removes
+# --fixed-fps: a frame never waits for the real clock, so a test's wait costs CPU time only.
 # Fail closed: green only with exit 0, no SCRIPT ERROR, no failing test, at
 # least one test, and tests == passing + pending. A timeout or kill fails.
 # ============================================================================
@@ -86,7 +87,7 @@ main() {
 
     local out code=0 start="$SECONDS"
     out="$(cap timeout -k 3 "$RUN_TIMEOUT" godot --headless --audio-driver Dummy \
-        --path "$REPO_ROOT" -s addons/gut/gut_cmdln.gd -gexit "${shard_args[@]}" "$@" 2>&1)" || code=$?
+        --fixed-fps 60 --disable-vsync --path "$REPO_ROOT" -s addons/gut/gut_cmdln.gd -gexit "${shard_args[@]}" "$@" 2>&1)" || code=$?
     local tests passing failing pending why=""
     tests="$(total_of Tests "$out")"
     passing="$(total_of "Passing Tests" "$out")"
