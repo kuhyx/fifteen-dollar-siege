@@ -109,7 +109,7 @@ ensure_python_tools() {
         return
     fi
     command -v uv >/dev/null || pkg_install uv
-    local spec name probe
+    local spec name probe out
     while IFS= read -r spec; do
         [[ -n "$spec" ]] || continue
         name="${spec%%==*}"
@@ -118,7 +118,12 @@ ensure_python_tools() {
         if [[ "$("$probe" --version 2>&1 || true)" == *"${spec##*==}"* ]]; then
             echo "ok   $spec"
         else
-            uv tool install --force "$spec" >/dev/null 2>&1
+            # What it printed matters on a failure: the build queue asks to run it again.
+            out="$(uv tool install --force "$spec" 2>&1)" || {
+                echo "$out" >&2
+                echo "Error: cannot install $spec" >&2
+                exit 1
+            }
             echo "done $spec"
         fi
     done <"$REPO_ROOT/requirements-dev.txt"
