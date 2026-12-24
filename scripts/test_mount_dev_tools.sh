@@ -14,7 +14,7 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib/common.sh"
 
 readonly MOUNT="$REPO_ROOT/scripts/mount_dev_tools.sh"
-readonly EXPECTED_PIN="https://github.com/kuhyx/utils godot-dev-tools-v0.2.1"
+readonly EXPECTED_PIN="https://github.com/kuhyx/utils godot-dev-tools-v0.2.2"
 TMP=""
 
 cleanup() {

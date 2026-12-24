@@ -19,7 +19,7 @@
 set -euo pipefail
 
 readonly PIN_URL="https://github.com/kuhyx/utils"
-readonly PIN_TAG="godot-dev-tools-v0.2.1"
+readonly PIN_TAG="godot-dev-tools-v0.2.2"
 readonly ADDONS_IN_REPO="godot_dev_tools/addons"
 # Each mounted addon and the file that proves its checkout is complete.
 readonly ADDONS=(dev_tools/dev_tools.gd app_errors/error_reporter.gd)
