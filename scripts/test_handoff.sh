@@ -7,7 +7,7 @@
 #           answer (yes, no or skipped) and note (only a "no" has one); quotes,
 #           tabs and backslashes in a note survive; the question loops until it
 #           gets a y or an n
-#   walk    scripts/playtest.sh with a stand-in godot that opens nothing: a no keeps
+#   walk    scripts/playtest.sh with a stand-in godot and glxinfo that open nothing: a no keeps
 #           its note, a failed launch offers retry or skip and never moves on
 #           by itself, a skip is recorded, q stops the walk
 #   check   every item with --check, side by side: the same launch, muted, on a
@@ -80,7 +80,10 @@ echo run >>"$TMP/runs"
 echo "\$*" >>"$TMP/args"
 [[ "\$(wc -l <"$TMP/runs")" -gt "\${FAKE_FAILS:-0}" ]]
 FAKE
-    chmod +x "$TMP/bin/godot"
+    # The GL probe asks kuhy's display, which does not answer while a lock screen holds
+    # it: each walk then stood still for the probe's 10 s (7668691d: 72 s in all).
+    printf '#!/bin/bash\necho probe >>"%s"\n' "$TMP/probes" >"$TMP/bin/glxinfo"
+    chmod +x "$TMP/bin/godot" "$TMP/bin/glxinfo"
     export PATH="$TMP/bin:$PATH" FAKE_FAILS=0
     walk $'n\nthe coins are tiny' || fail "a walk with a no did not finish"
     [[ "$(jq -r '[.item, .answer, .note] | join("|")' "$SIEGE_ANSWERS")" == "shop|no|the coins are tiny" ]] ||
@@ -100,6 +103,7 @@ FAKE
     "$REPO_ROOT/scripts/playtest.sh" 08 <<<$'y' >/dev/null 2>&1 || fail "the sound item did not finish"
     ! grep -q -- 'audio-driver' "$TMP/args" || fail "the sound item is muted"
     grep -q -- '--save-dir=' "$TMP/args" || fail "an item does not use a throwaway save"
+    [[ -s "$TMP/probes" ]] || fail "the walk did not probe OpenGL before the game"
     echo "handoff walk: ok (no, retry, skip, quit, muted but the sound item)"
 }
 
