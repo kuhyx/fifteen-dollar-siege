@@ -27,6 +27,8 @@ run scripts/test_recording.sh
 run BOT_HEADLESS=1 scripts/autodrive_all.sh
 run scripts/balance_gate.sh
 run BOT_HEADLESS=1 scripts/test_buffs.sh
+# The web hand-off item opens the newest round; the store above starts empty.
+run scripts/build_round.sh 01 "The night run"
 run BOT_HEADLESS=1 scripts/test_handoff.sh
 run tools/audio/check.sh
 run scripts/check.sh export
