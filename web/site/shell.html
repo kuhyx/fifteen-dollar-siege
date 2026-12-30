@@ -29,15 +29,32 @@ $GODOT_HEAD_INCLUDE
 <script>
 const loading = document.getElementById('loading');
 const bar = loading.querySelector('progress');
-const engine = new Engine($GODOT_CONFIG);
-engine.startGame({
-  onProgress: (done, total) => {
-    if (total > 0) { bar.max = total; bar.value = done; }
-  },
-}).then(() => loading.remove()).catch((error) => {
+const fail = (reason) => {
   loading.classList.add('failed');
-  console.error(error);
-});
+  console.error(reason);
+};
+const gl = document.createElement('canvas').getContext('webgl2');
+if (gl) {
+  // LibreWolf allows 2048 px per texture. A larger canvas stays black, so draw fewer pixels there.
+  const most = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const ratio = Object.getOwnPropertyDescriptor(window, 'devicePixelRatio').get;
+  Object.defineProperty(window, 'devicePixelRatio', {
+    configurable: true,
+    get: () => Math.min(ratio.call(window), most / window.innerWidth, most / window.innerHeight),
+  });
+  new Engine($GODOT_CONFIG).startGame({
+    onProgress: (done, total) => {
+      if (total > 0) { bar.max = total; bar.value = done; }
+    },
+  }).then(() => loading.remove()).catch(fail);
+} else {
+  // LibreWolf blocks WebGL until you allow it per site. The engine would load everything,
+  // then leave a black page: say why at once instead.
+  const reason = 'This game needs WebGL 2. Allow it for this site, then load the page again.';
+  loading.setAttribute('aria-label', reason);
+  fail(reason);
+  alert(reason);
+}
 </script>
 </body>
 </html>
