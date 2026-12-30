@@ -42,6 +42,7 @@ real="\$(PATH="$rig/bin:/usr/bin:/bin" command -v "\$tool")"
 [[ "\${TODOIMPL_BUILD_LOCK_HELD:-}" == 1 ]] && exec "\$real" "\$@"
 exec 9>>"$rig/build.lock"
 flock 9
+echo take >>"$rig/takes"
 export TODOIMPL_BUILD_LOCK_HELD=1
 "\$real" "\$@" 9>&-
 EOF
@@ -58,6 +59,22 @@ for pid in "\${pids[@]}"; do wait "\$pid"; done
 echo "gate held=\${TODOIMPL_BUILD_LOCK_HELD:-0}"
 EOF
     chmod +x "$rig/bin/godot" "$rig/buildlock.sh" "$rig/shims/godot" "$rig/gate.sh"
+}
+
+# A small repo with the real page build (scripts/build_site_app.sh) and a godot
+# that writes the export's pack.
+make_site() {
+    local rig="$1" site="$1/site_repo"
+    mkdir -p "$site/scripts/lib" "$site/web/site" "$site/build"
+    cp "$REPO_ROOT/scripts/build_site_app.sh" "$site/scripts/"
+    cp "$REPO_ROOT/scripts/lib/common.sh" "$site/scripts/lib/"
+    cp "$REPO_ROOT/web/site/index.html" "$REPO_ROOT/web/site/loading.svg" "$site/web/site/"
+    echo 'config/name="Site"' >"$site/project.godot"
+    cat >"$rig/bin/godot" <<'EOF'
+#!/bin/bash
+out="${!#}"
+[[ "$out" != *.html ]] || echo pack >"${out%.html}.pck"
+EOF
 }
 
 # The fixture gate on a PATH whose godot is the rig's shim (never the board's).
@@ -93,7 +110,17 @@ main() {
     out="$(TODOIMPL_BUILD_LOCK_HELD=1 PATH="$rig/shims:$PATH" timeout "$LIMIT_S" "$rig/gate.sh" 2>&1)" ||
         fail "held lock: the gate queued again: $out"
     wait
-    echo "build lock: PASS (busy lock waited once, no shim and held lock untouched)"
+
+    # 4. The page build (import, then export) takes the lock once for both.
+    make_site "$rig"
+    rm -f "$rig/takes"
+    local path
+    path="$(tr ':' '\n' <<<"$PATH" | grep -v '/shims$' | paste -sd:)"
+    out="$(env -u TODOIMPL_BUILD_LOCK_HELD PATH="$rig/shims:$path" \
+        "$rig/site_repo/scripts/build_site_app.sh" 2>&1)" || fail "page build: $out"
+    [[ "$(wc -l <"$rig/takes")" -eq 1 ]] ||
+        fail "page build: $(wc -l <"$rig/takes") places in the queue, wants 1"
+    echo "build lock: PASS (busy lock waited once, no shim and held lock untouched, page build queues once)"
 }
 
 main "$@"

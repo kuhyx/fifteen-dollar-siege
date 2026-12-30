@@ -19,6 +19,14 @@ readonly ROOT
 readonly OUT="$ROOT/build/site"
 readonly LOG="$ROOT/build/site_export.log"
 
+# One place in the board's build queue for the whole build, so the timeouts
+# below count only godot's own time and never the wait (scripts/lib/common.sh).
+if [[ -r "$ROOT/scripts/lib/common.sh" ]]; then
+    # shellcheck source=scripts/lib/common.sh
+    source "$ROOT/scripts/lib/common.sh"
+    hold_build_lock "$0" "$@"
+fi
+
 export_site() {
     # Import in its own call first: an export of an un-imported tree lies with exit 0.
     timeout 300 godot --headless --path "$ROOT" --import >/dev/null 2>&1 || true
