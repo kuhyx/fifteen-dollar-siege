@@ -1,5 +1,8 @@
 # This game lays siege to a town for 15 bucks
 
+**We do not use this app now (`2026-12-31`).**
+You can read this repo, but no one works on it.
+
 `fifteen-dollar-siege` turns one meme into a siege game.
 You lead 100 men, picked at chance, with clubs and slingshots.
 They fight a town of 2,000 in the year 1100 AD.
